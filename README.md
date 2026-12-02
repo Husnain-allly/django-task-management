@@ -63,6 +63,7 @@ Task fields: `title`, `description`, `status` (`todo` · `in_progress` · `done`
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+cp .env.example .env               # optional: set DJANGO_SECRET_KEY etc. in your shell
 python manage.py migrate
 python manage.py runserver         # http://127.0.0.1:8000
 ```
@@ -75,6 +76,16 @@ npm install
 npm run dev                        # http://localhost:5173
 ```
 
+## Tests
+
+```bash
+python manage.py test
+```
+
+The tests check the security rules, not just the happy path: logged-out users are refused,
+a user only sees their own tasks, and reading, editing or deleting another user's task
+returns 404 and leaves it unchanged. They also cover sign-up and login.
+
 ## Project structure
 
 ```
@@ -85,7 +96,7 @@ task-frontend/       React app (pages, modals, API client)
 
 ## What I'd add next
 
-- Tests for the ownership rules (user A must get 404 on user B's task)
-- Environment-based settings (`SECRET_KEY`, `DEBUG`, allowed hosts) and PostgreSQL
+- PostgreSQL instead of SQLite
+- CI that runs the tests on every push
 - Filtering and search on the task list
 - Docker Compose for one-command setup
